@@ -16,143 +16,120 @@ Next task: [specific refinement needed]
 
 # Claude Scientific Skills Repository Analysis
 
-**Last updated:** 2025-01-22
-
-This document captures repository patterns and conventions to accelerate future skill development sessions.
-
-## Repository Overview
-
-**Repository:** K-Dense-AI/claude-scientific-skills
-**Purpose:** 140+ scientific skills for Claude, enabling AI-assisted research across biology, chemistry, medicine, and more
-**Plugin system:** Claude Code plugins via `.claude-plugin/marketplace.json`
+*For IDC Skill Development*
 
 ## Repository Structure
 
 ```
 claude-scientific-skills/
-├── .claude/                          # Claude settings
-├── .claude-plugin/
-│   └── marketplace.json              # Plugin manifest listing all skills
-├── .github/                          # GitHub workflows
-├── docs/
-│   ├── scientific-skills.md          # Master list with descriptions
-│   ├── examples.md                   # Workflow examples
-│   └── open-source-sponsors.md       # Attribution for dependencies
-├── scientific-skills/                # 141 skill directories
-│   ├── [skill-name]/
-│   │   ├── SKILL.md                  # Required: main skill definition
-│   │   ├── references/               # Optional: supplementary docs
-│   │   ├── scripts/                  # Optional: helper scripts
-│   │   ├── assets/                   # Optional: images, data files
-│   │   └── dev/                      # Optional: development files
-│   └── ...
-├── README.md                         # Repository documentation
-└── LICENSE.md                        # MIT license
+├── README.md                    # Quick start and overview
+├── LICENSE.md                   # MIT License
+├── .claude-plugin/              # Plugin configuration
+├── scientific-skills/           # 140+ skills
+│   └── {skill-name}/
+│       ├── SKILL.md             # Main documentation
+│       └── references/          # Detailed guides (optional)
+├── docs/                        # General documentation
+└── .github/                     # GitHub configuration
 ```
 
-## SKILL.md Format (Agent Skills Specification)
+## SKILL.md Format Conventions
 
-All skills must follow the [Agent Skills Specification](https://agentskills.io/specification).
-
-### Required Frontmatter
+### Frontmatter (Required)
 
 ```yaml
 ---
-name: skill-name                      # Lowercase, hyphenated
-description: Brief description...     # 1-2 sentences, what & when to use
-license: License type                 # e.g., "BSD-3-Clause license", "MIT", "Unknown"
+name: skill-name                  # lowercase, matches directory
+description: Brief 1-2 sentences  # 100-150 chars, primary use case
+license: MIT License / Unknown    # Specify what applies
 metadata:
-    skill-author: Author Name         # K-Dense Inc. or contributor name
+    skill-author: Author Name
 ---
 ```
 
-### Common Section Structure
+### Document Structure
 
-1. **Overview** - What the tool/database does, core workflow
-2. **When to Use This Skill** - Bulleted use cases
-3. **Quick Start / Installation** - Basic setup and imports
-4. **Core Capabilities** - Numbered subsections with code examples
-5. **Common Use Cases** - Detailed workflow examples
-6. **Best Practices** - Guidelines and recommendations
-7. **Troubleshooting** - Common issues and solutions
-8. **Resources** - External links, references
+1. Frontmatter (YAML)
+2. H1 Title (matching skill name)
+3. **Overview** - 2-3 paragraphs with primary tool info
+4. **When to Use This Skill** - bullet list of use cases
+5. **Core Capabilities** - H3 subsections with examples
+6. **Installation and Setup** - versions and dependencies
+7. **Common Use Cases** - practical examples with code
+8. **Best Practices** - guidelines (if applicable)
+9. **Troubleshooting** - common issues and solutions
+10. **Related Skills** - cross-references
+11. **Resources** - external documentation links
 
-### Code Examples
+## Code Example Conventions
 
-- Use Python with proper imports
-- Include comments explaining non-obvious code
-- Show realistic examples with actual data/collections
-- Test all examples before including
-- Include output comments where helpful
+- Real, runnable examples with clear context
+- Progress from simple to complex
+- Include expected outputs or results
+- Use consistent ```python blocks
+- Include explanatory comments for key steps
+- Always test examples before publishing
 
-### Documentation Conventions
+## Writing Style
 
-- Use markdown tables for structured data
-- Include "**Note:**" callouts for important caveats
-- Reference other skills when relevant (e.g., "For X, see skill-name")
-- Link to official documentation with full URLs
+- Professional but accessible
+- Use tables for quick reference (parameters, options)
+- Bold text for key concepts and parameters
+- Consistent technical terminology
+- Avoid unnecessary adjectives/qualifiers
 
-## Skill Categories (from docs/scientific-skills.md)
+## Database Skill Conventions
 
-- **Scientific Databases** - API access to PubMed, ChEMBL, UniProt, etc.
-- **Scientific Integrations** - LIMS, cloud platforms, lab automation
-- **Scientific Packages** - Python libraries (Scanpy, RDKit, etc.)
-- **Healthcare AI** - Clinical ML, medical imaging
-- **Communication** - Writing, visualization, documentation
+For skills involving data access (like IDC):
 
-## Plugin Registration
+1. **Emphasize licenses** - document licensing for data use
+2. **Document authentication** - or explicitly state none needed
+3. **Include SQL query patterns** - practical templates
+4. **Document schema/tables** - structure and joins
+5. **Compare with alternatives** - when to use this vs others
+6. **Size/scale warnings** - help users estimate downloads
 
-Skills must be listed in `.claude-plugin/marketplace.json`:
+## Cross-References
 
-```json
-{
-  "skills": [
-    "./scientific-skills/skill-name",
-    ...
-  ]
-}
-```
+Related skills should be mentioned in context:
+- pydicom - DICOM file processing
+- histolab/pathml - pathology analysis
+- matplotlib/seaborn/plotly - visualization
+- exploratory-data-analysis - data exploration
 
-## Conventions Observed
+## Reference Files (optional)
 
-### Naming
-- Skill directories: lowercase with hyphens (`imaging-data-commons`)
-- Database skills often suffixed with `-database` (`chembl-database`)
-- Integration skills suffixed with `-integration` (`benchling-integration`)
+For complex skills, create `references/` directory:
+- API reference
+- Authentication guide
+- Schema/table reference
+- Query patterns
+- Integration examples
 
-### References Directory
-Used for supplementary documentation:
-- API references
-- Advanced guides (e.g., BigQuery, DICOMweb)
-- Schema documentation
-- Portal/UI guides
+## IDC Skill Specific Notes
 
-### Scripts Directory
-Contains executable helper scripts:
-- Data processing utilities
-- Setup/installation scripts
-- Example pipelines
+The IDC skill is comprehensive and well-structured. Key elements:
+- Data model explanation (collections, analysis results)
+- Index tables documentation with join instructions
+- SQL query patterns section
+- Integration with downstream analysis tools
+- Tool selection guide (idc-index vs BigQuery vs Portal)
+- License awareness throughout
 
-### Version Tracking
-- Note tested versions in "Installation and Setup" section
-- Format: "**Tested with:** package-name X.Y.Z"
+### Current Reference Files
 
-## Quality Checklist for Skills
+- `references/bigquery_guide.md` - BigQuery access
+- `references/dicomweb_guide.md` - DICOMweb endpoints
 
-- [ ] Valid SKILL.md frontmatter (name, description, license, metadata)
-- [ ] Clear "When to Use" section
-- [ ] Installation instructions with package names
-- [ ] All code examples tested and working
-- [ ] Version noted for version-sensitive packages
-- [ ] Common troubleshooting scenarios covered
-- [ ] Links to official documentation
-- [ ] Skill added to marketplace.json
+### Index Tables (as of v23)
 
-## Development Workflow
-
-1. Check for cached analysis (`dev/repo-analysis.md`)
-2. Create/update Python venv with uv for testing
-3. Verify all code examples execute successfully
-4. Update version tracking if package updated
-5. Follow repository patterns for new content
-6. Update this analysis file with new learnings
+| Table | Purpose |
+|-------|---------|
+| index | Primary metadata (auto-loaded) |
+| prior_versions_index | Historical data (auto-loaded) |
+| collections_index | Collection metadata |
+| analysis_results_index | Derived dataset metadata |
+| clinical_index | Clinical data dictionary |
+| sm_index | Slide microscopy series |
+| sm_instance_index | Slide microscopy instances |
+| seg_index | DICOM Segmentation metadata |
